@@ -1,0 +1,184 @@
+/* ==============================
+   Light Theme • Plain Purple
+   ============================== */
+
+/* Tokens */
+:root{
+  --bg:#f7f7fb;              /* page background */
+  --surface:#ffffff;         /* card background */
+  --purple:#7935ef;          /* accent + main text */
+  --purple-ink:#5320a7;      /* hover/darker purple */
+  --muted:#6b7280;           /* secondary text */
+  --border:#ededed;          /* 1px borders */
+  --shadow:0 10px 28px rgba(17,24,39,.08);
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{
+  height:100%; margin:0;
+  background:var(--bg);
+  color:var(--purple);                       /* all regular text is purple */
+  font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* Topbar (no gradient) */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 20px;
+  background:var(--surface);
+  /* border-bottom:1px solid var(--border); */
+  box-shadow:var(--shadow);
+}
+.brand{font-weight:700; letter-spacing:.2px}
+
+/* Layout */
+.main-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  padding:22px;
+  max-width:1200px;
+  margin:0 auto 22px;
+}
+
+/* Swap positions using :has() — no HTML edits needed
+   Final layout:
+     row 1: Monitor Controls | Recent Traffic / Logs
+     row 2: Alerts           | Summary
+*/
+.main-grid{
+  grid-template-areas:
+    "controls logs"
+    "alerts   summary";
+}
+.card{ grid-area:auto; } /* default */
+
+.card:has(#thresholdInput){ grid-area:controls; }   /* Monitor Controls card */
+.card:has(#logsContainer){   grid-area:logs; }      /* Recent Traffic / Logs card */
+.card:has(#alertsContainer){ grid-area:alerts; }    /* Alerts card */
+.card:has(#statTotal){       grid-area:summary; }   /* Summary card */
+
+@media (max-width:980px){
+  .main-grid{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "controls"
+      "logs"
+      "alerts"
+      "summary";
+    padding: 20px;
+  }
+}
+
+/* Cards */
+.card{
+  background:var(--surface);
+  border:2px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:18px;
+}
+.card-title,
+h1,h2,h3{                 /* section headings in purple */
+  margin:0 0 12px 0;
+  font-weight:700;
+  letter-spacing:.2px;
+  color:var(--purple);
+}
+
+/* Muted/secondary text (keep grey) */
+.muted, .meta, .statRow, .row label{
+  color:var(--muted) !important;
+}
+
+/* Controls */
+.row{display:flex; gap:10px; align-items:center; margin-bottom:12px; margin-top: 12px;}
+.row label{min-width:200px}
+input[type="number"], input[type="text"], .input{
+  width:160px;
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--purple);
+  border-radius:8px; padding:.6rem .7rem;
+  outline:none; transition:box-shadow .12s, border-color .12s;
+}
+input:focus{
+  border-color:var(--bg);
+  box-shadow:0 0 0 3px rgba(124,58,237,.15);
+}
+
+/* Buttons – solid purple, no gradients */
+.btn{
+  background:var(--bg);
+  color:var(--purple-ink); border:1px solid var(--purple);
+  border-radius:10px; padding:.55rem .9rem;
+  font-weight:600; cursor:pointer;
+  transition:transform .08s, box-shadow .12s, filter .12s, background-color .12s;
+}
+.btn:hover{
+  background:var(--bg);
+
+  box-shadow:0 8px 18px rgba(124,58,237,.25);
+  transform:translateY(-1px);
+}
+.btn:active{ transform:translateY(0); filter:brightness(.98); }
+.btn.small{ padding:.35rem .6rem; font-size:.9rem; }
+.btn.secondary{
+  background:var(--purple-ink); color:var(--purple);
+  border:1px solid var(--purple);
+}
+
+/* Lists / panels */
+#alertsContainer,#logsContainer,.list{
+  max-height:320px; overflow:auto; padding:8px;
+  background:#fff; border:1px solid var(--border); border-radius:10px;
+}
+#alertsContainer.empty,#logsContainer.empty,.list.empty{
+  color:var(--muted); font-size:.95rem;
+}
+
+/* Rows */
+.alertEntry{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.6rem .8rem; margin:.45rem 0;
+  border:1px solid var(--border); border-radius:10px; background:#fff;
+  transition:background-color .15s;
+}
+.alertEntry:hover{ background:#fafafa; }
+.alertEntry .ip{ font-weight:700; color:var(--purple); }
+.alertEntry .meta{ color:var(--muted); font-size:.92rem; }
+
+/* Stats / summary */
+.statRow{ display:flex; justify-content:space-between; padding:.45rem 0; font-size:.95rem; }
+.stats .value, .summary .value{ font-variant-numeric:tabular-nums; }
+
+/* Chart canvas */
+/* Chart sizing: let the canvas fill a fixed-height wrapper */
+.chart-wrap {
+  height: 220px;          /* <- change this number to make the chart taller/shorter */
+  width: 100%;
+}
+
+#trafficChart {
+  display: block;
+  width: 100% !important;   /* ensure it obeys the wrapper width */
+  height: 100% !important;  /* fill the wrapper's 220px height */
+}
+
+
+/* Footer */
+.footer{
+  max-width:1200px; margin:10px auto 20px;
+  padding:10px; text-align:center; font-size:.9rem;
+  color:var(--muted);
+}
+
+/* Utilities */
+.hidden{ display:none !important; }
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+}

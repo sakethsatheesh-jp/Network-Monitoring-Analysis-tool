@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+
+  <!-- Keep Chart.js/XLSX if you like the graphs/export -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">NETWORK MONITOR py</div>
+    <div class="top-actions">
+      <button id="refreshUiBtn" class="btn small">Refresh</button>
+      <button id="exportLogsBtn" class="btn small">Export Logs</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- Controls -->
+    <section class="card controls">
+      <h2>MONITOR CONTROL</h2>
+      <div class="row">
+        <label>Detection threshold (requests / window):</label>
+        <input id="thresholdInput" type="number" min="1" value="50" />
+      </div>
+      <div class="row">
+        <label>Window (seconds):</label>
+        <input id="windowInput" type="number" min="1" value="60" />
+      </div>
+      <div class="card">
+      <div class="card-title">Traffic (last 2 min)</div>
+      <div class="chart-wrap">
+        <canvas id="trafficChart"></canvas>
+      </div>
+    </div>
+
+      <div class="row actions-row">
+        <button id="startBtn" class="btn primary">Start Monitoring</button>
+        <button id="stopBtn" class="btn">Stop</button>
+        <label class="inline">
+          <input id="autoBlockToggle" type="checkbox" /> Auto-block offending IPs
+        </label>
+      </div>
+
+      <p class="hint">This UI calls a local backend at <code>http://localhost:5000</code>. If no backend is running, the front-end will show mock/demo behavior.</p>
+    </section>
+
+    <!-- Live Alerts -->
+    <section class="card alerts">
+      <h2>ALERTS</h2>
+      <div id="alertsContainer" class="list empty">No alerts yet</div>
+    </section>
+
+    <!-- Recent Log Entries -->
+    <section class="card logs">
+      <h2>RECENT TRAFFIC/LOGS</h2>
+      <div id="logsContainer" class="list empty">No logs yet</div>
+    </section>
+
+    <!-- Summary / Stats -->
+    <section class="card stats">
+      <h2>STATS SUMMARY</h2>
+      <div class="statRow"><span>Total connections:</span><span id="statTotal">0</span></div>
+      <div class="statRow"><span>Distinct IPs:</span><span id="statDistinct">0</span></div>
+      <div class="statRow"><span>Active alerts:</span><span id="statAlerts">0</span></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>Local demo - ignore hosting for now. Run the included Python backend for real capture.</small>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
